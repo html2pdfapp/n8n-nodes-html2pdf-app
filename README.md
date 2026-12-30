@@ -10,6 +10,11 @@ This is an n8n community node for [HTML2PDF.app](https://html2pdf.app/), an API 
 
 Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n documentation and use the package name `n8n-nodes-html2pdf-app`.
 
+> [!NOTE]
+> n8n has not verified this node yet, and recent n8n versions only install verified community nodes by default. If you see "Package n8n-nodes-html2pdf-app is not vetted for installation", set the environment variable `N8N_UNVERIFIED_PACKAGES_ENABLED=true` on your self-hosted n8n and restart it. The setting applies to all unverified community nodes, so check any others before you install them. n8n Cloud only offers verified nodes.
+
+After installing, search for **HTML2PDF.app** in the nodes panel.
+
 ## Credentials
 
 1. [Create an HTML2PDF.app account](https://html2pdf.app/). The API key is sent to you after registration and is also on the API Keys page of the dashboard.
