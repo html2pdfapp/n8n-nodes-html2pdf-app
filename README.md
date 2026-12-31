@@ -11,7 +11,7 @@ This is an n8n community node for [HTML2PDF.app](https://html2pdf.app/), an API 
 This node is verified by n8n, so you can install it on n8n Cloud and on self-hosted n8n without leaving the editor. You need to be an owner or admin.
 
 1. Open a workflow that already has a trigger, and click the plus after a node. The panel for the first step only lists triggers.
-2. Search for **html2pdf** and pick **HTML2PDF.app**.
+2. Search for **html2pdf.app** and pick **HTML2PDF.app**.
 3. Click **Install node**.
 
 If the node doesn't show up on a self-hosted n8n, follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n documentation and use the package name `n8n-nodes-html2pdf-app`.
