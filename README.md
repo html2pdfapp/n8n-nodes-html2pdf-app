@@ -8,12 +8,13 @@ This is an n8n community node for [HTML2PDF.app](https://html2pdf.app/), an API 
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n documentation and use the package name `n8n-nodes-html2pdf-app`.
+This node is verified by n8n, so you can install it on n8n Cloud and on self-hosted n8n without leaving the editor. You need to be an owner or admin.
 
-> [!NOTE]
-> n8n has not verified this node yet, and recent n8n versions only install verified community nodes by default. If you see "Package n8n-nodes-html2pdf-app is not vetted for installation", set the environment variable `N8N_UNVERIFIED_PACKAGES_ENABLED=true` on your self-hosted n8n and restart it. The setting applies to all unverified community nodes, so check any others before you install them. n8n Cloud only offers verified nodes.
+1. Open a workflow that already has a trigger, and click the plus after a node. The panel for the first step only lists triggers.
+2. Search for **html2pdf** and pick **HTML2PDF.app**.
+3. Click **Install node**.
 
-After installing, search for **HTML2PDF.app** in the nodes panel.
+If the node doesn't show up on a self-hosted n8n, follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n documentation and use the package name `n8n-nodes-html2pdf-app`.
 
 ## Credentials
 
@@ -53,6 +54,9 @@ With **Generate PDF From HTML**, the document's markup lives in the workflow. Wi
 | **Live** (default) | The version marked as live in the dashboard |
 | **Current** | The template as last saved, including changes that are not live yet |
 | **Specific Version** | Always the version with the given number |
+
+> [!IMPORTANT]
+> A new template has no live version yet, so **Live** fails with "The template is empty or has no live version". Choose **Current**, or create a version in the dashboard first. The first version goes live automatically.
 
 The template ID is on the template's card in the dashboard. Enter it without a version suffix such as `:live`.
 
@@ -110,7 +114,7 @@ Save this as a template in HTML2PDF.app:
 </table>
 ```
 
-Choose **Generate PDF From Template**, enter the template ID and set **Template Data** to:
+Choose **Generate PDF From Template**, enter the template ID, set **Template Version** to **Current** and set **Template Data** to:
 
 ```json
 {
@@ -157,7 +161,7 @@ Google Drive, Amazon S3 and Respond to Webhook read the file from the same field
 | 401 | The API key is missing or not valid |
 | 403 | A limit of your plan has been reached |
 | 404 | The template or its version is not in the account of the API key |
-| 409 | The template is empty or has no live version |
+| 409 | The template is empty or has no live version. For a new template, set **Template Version** to **Current** |
 | 422 | The template could not be filled with the data |
 
 To keep a workflow running when one item fails, set **On Error** in the node's settings. The failed item then carries the message in its `error` field.
